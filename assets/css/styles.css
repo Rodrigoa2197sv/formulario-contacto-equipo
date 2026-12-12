@@ -136,20 +136,17 @@ body:has(> :is(.login-container, #signup-form, .recovery-container)) * {
     cursor: not-allowed;
 }
 
-:is(.login-container, .recovery-container) a,
-body:has(> #signup-form) > a {
+:is(.login-container, #signup-form, .recovery-container) a {
     color: var(--auth-primary);
     font-weight: 650;
     text-underline-offset: 0.18em;
 }
 
-:is(.login-container, .recovery-container) a:hover,
-body:has(> #signup-form) > a:hover {
+:is(.login-container, #signup-form, .recovery-container) a:hover {
     color: var(--auth-primary-active);
 }
 
-:is(.login-container, #signup-form, .recovery-container) :is(a, button, input):focus-visible,
-body:has(> #signup-form) > a:focus-visible {
+:is(.login-container, #signup-form, .recovery-container) :is(a, button, input):focus-visible {
     outline: 2px solid var(--auth-focus);
     outline-offset: 3px;
 }
@@ -203,6 +200,12 @@ body:has(> #signup-form) > h1 {
     border-radius: 0 0 var(--auth-radius) var(--auth-radius);
     padding-top: 0;
     box-shadow: 0 24px 45px -25px rgb(24 39 60 / 22%);
+}
+
+#signup-form .signup-return {
+    grid-column: 1 / -1;
+    justify-self: center;
+    font-size: 0.875rem;
 }
 
 body:has(> #signup-form) > #result:not(:empty) {
