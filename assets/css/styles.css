@@ -1,0 +1,228 @@
+:root {
+    --auth-background: #edf2f7;
+    --auth-surface: #fff;
+    --auth-text: #18273c;
+    --auth-muted: #4c5d72;
+    --auth-border: #8494a8;
+    --auth-divider: #dce4ee;
+    --auth-primary: #2453a1;
+    --auth-primary-hover: #194286;
+    --auth-primary-active: #15346a;
+    --auth-focus: #295fc1;
+    --auth-error: #97273b;
+    --auth-success: #176442;
+    --auth-radius: 1.25rem;
+    --auth-padding: clamp(1.5rem, 5vw, 2.75rem);
+    --auth-shadow: 0 24px 60px rgb(24 39 60 / 10%), 0 4px 12px rgb(24 39 60 / 5%);
+}
+
+body:has(> :is(.login-container, #signup-form, .recovery-container)) {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 29rem);
+    place-content: safe center;
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(1rem, 4vw, 3rem);
+    background: radial-gradient(ellipse at 20% 10%, #e3edff, transparent 55%),
+        var(--auth-background);
+    color: var(--auth-text);
+    font: 1rem / 1.55 system-ui, sans-serif;
+}
+
+body:has(> :is(.login-container, #signup-form, .recovery-container)) * {
+    box-sizing: inherit;
+}
+
+:is(.login-container, .recovery-container),
+:where(body:has(> #signup-form)) > h1,
+#signup-form {
+    background: var(--auth-surface);
+    border: 1px solid var(--auth-divider);
+    padding: var(--auth-padding);
+}
+
+:is(.login-container, .recovery-container) {
+    border-radius: var(--auth-radius);
+    box-shadow: var(--auth-shadow);
+}
+
+:is(.login-container > h2, .recovery-header > h1, body:has(> #signup-form) > h1) {
+    margin: 0;
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+:is(.login-container > p, .recovery-header > p) {
+    margin: 0.75rem 0 0;
+    color: var(--auth-muted);
+}
+
+.recovery-header > .recovery-label {
+    display: inline-block;
+    margin: 0 0 1rem;
+    border-radius: 0.375rem;
+    padding: 0.25rem 0.6rem;
+    background: #e8f0ff;
+    color: var(--auth-primary-hover);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+:is(.login-container form, #signup-form, #recovery-form) {
+    display: grid;
+    gap: 1rem;
+}
+
+:is(.login-container form, #recovery-form) {
+    margin-top: 1.75rem;
+}
+
+:is(.login-container .form-group, #signup-form > div, #recovery-form .form-group) {
+    display: grid;
+    min-width: 0;
+    gap: 0.375rem;
+}
+
+:is(.login-container, #signup-form, #recovery-form) label {
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+:is(.login-container, #signup-form, #recovery-form) input {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    border: 1px solid var(--auth-border);
+    border-radius: 0.625rem;
+    padding: 0.625rem 0.8rem;
+    background: var(--auth-surface);
+    color: var(--auth-text);
+    font: inherit;
+}
+
+:is(.login-container, #signup-form, #recovery-form) input::placeholder {
+    color: var(--auth-muted);
+}
+
+#recovery-form input[aria-invalid="true"] {
+    border-color: var(--auth-error);
+}
+
+:is(.login-container, #signup-form, #recovery-form) button {
+    min-height: 3rem;
+    border: 0;
+    border-radius: 0.625rem;
+    padding: 0.625rem 0.8rem;
+    background: var(--auth-primary);
+    color: var(--auth-surface);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+:is(.login-container, #signup-form, #recovery-form) button:enabled:hover {
+    background: var(--auth-primary-hover);
+}
+
+:is(.login-container, #signup-form, #recovery-form) button:enabled:active {
+    background: var(--auth-primary-active);
+}
+
+:is(.login-container, #signup-form, #recovery-form) button:disabled {
+    background: #e0e7f0;
+    color: var(--auth-muted);
+    cursor: not-allowed;
+}
+
+:is(.login-container, .recovery-container) a,
+body:has(> #signup-form) > a {
+    color: var(--auth-primary);
+    font-weight: 650;
+    text-underline-offset: 0.18em;
+}
+
+:is(.login-container, .recovery-container) a:hover,
+body:has(> #signup-form) > a:hover {
+    color: var(--auth-primary-active);
+}
+
+:is(.login-container, #signup-form, .recovery-container) :is(a, button, input):focus-visible,
+body:has(> #signup-form) > a:focus-visible {
+    outline: 2px solid var(--auth-focus);
+    outline-offset: 3px;
+}
+
+.recovery-footer {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--auth-divider);
+    padding-top: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+.recovery-footer a span {
+    margin-inline-end: 0.25rem;
+}
+
+:is(#recovery-form .form-feedback, .login-container #mensaje) {
+    margin: 0;
+}
+
+:is(#recovery-form .form-feedback, .login-container #mensaje, body:has(> #signup-form) > #result):empty {
+    position: absolute;
+}
+
+#recovery-form .form-feedback:not(:empty) {
+    border-radius: 0.625rem;
+    padding: 0.625rem 0.8rem;
+    background: #e8f0ff;
+    color: var(--auth-primary-hover);
+    font-size: 0.875rem;
+}
+
+#recovery-form .form-feedback[data-state="error"]:not(:empty) {
+    background: #fff0f2;
+    color: var(--auth-error);
+}
+
+#recovery-form .form-feedback[data-state="success"]:not(:empty) {
+    background: #e9f7ef;
+    color: var(--auth-success);
+}
+
+body:has(> #signup-form) > h1 {
+    border-bottom: 0;
+    border-radius: var(--auth-radius) var(--auth-radius) 0 0;
+    padding-bottom: 1.25rem;
+}
+
+#signup-form {
+    border-top: 0;
+    border-radius: 0 0 var(--auth-radius) var(--auth-radius);
+    padding-top: 0;
+    box-shadow: 0 24px 45px -25px rgb(24 39 60 / 22%);
+}
+
+body:has(> #signup-form) > #result:not(:empty) {
+    margin-top: 0.75rem;
+    border: 1px solid var(--auth-divider);
+    border-radius: 0.625rem;
+    padding: 0.625rem 0.8rem;
+    background: var(--auth-surface);
+}
+
+body:has(> #signup-form) > #result > p {
+    margin: 0;
+}
+
+@media (min-width: 36rem) {
+    #signup-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #signup-form > button {
+        grid-column: 1 / -1;
+    }
+}
