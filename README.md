@@ -8,5 +8,5 @@
 
 ## Enlaces
 
-- [Repositorio en GitHub](https://github.com/Rodrigoa2197sv/formulario-contacto-equipo)
-- [Aplicación en GitHub Pages](https://rodrigoa2197sv.github.io/formulario-contacto-equipo/)
+- <https://github.com/Rodrigoa2197sv/formulario-contacto-equipo>
+- <https://rodrigoa2197sv.github.io/formulario-contacto-equipo/>
