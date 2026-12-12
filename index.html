@@ -46,12 +46,69 @@
 
         <p>
             ¿No tienes una cuenta?
-            <a href="registro.html">Regístrate</a>
+            <a href="#">Regístrate</a>
         </p>
     </div>
 
     <script>
-    
+        const formLogin = document.getElementById('formLogin');
+        const mensaje = document.getElementById('mensaje');
+        const btnLogin = document.getElementById('btnLogin');
+
+        formLogin.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            mensaje.textContent = 'Validando credenciales...';
+            btnLogin.disabled = true;
+
+            try {
+                // Consumo de api
+                const respuesta = await fetch('https://dummyjson.com/user/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password,
+                        expiresInMins: 30
+                    })
+                });
+
+                const data = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(data.message || 'Credenciales incorrectas');
+                }
+
+                mensaje.textContent = `¡Bienvenido ${data.firstName}!`;
+                mensaje.style.color = 'green';
+
+
+                localStorage.setItem('accessToken', data.accessToken);
+
+                localStorage.setItem('usuario', JSON.stringify({
+                    id: data.id,
+                    username: data.username,
+                    nombre: data.firstName,
+                    apellido: data.lastName,
+                    email: data.email
+                }));
+
+                console.log('Usuario autenticado:', data);
+
+
+            } catch (error) {
+                mensaje.textContent = error.message;
+                mensaje.style.color = 'red';
+
+            } finally {
+                btnLogin.disabled = false;
+            }
+        });
     </script>
 </body>
 </html>
