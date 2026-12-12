@@ -57,7 +57,7 @@ form.addEventListener('submit', async (event) => {
         if (found) {
             showFeedback('success', 'Solicitud simulada completada. No se enviará un correo real.');
         } else {
-            showFeedback('error', 'El correo no está en los datos de prueba. Compruébalo e inténtalo de nuevo.');
+            showFeedback('error', 'Correo desconocido. Usa una cuenta del catálogo de prueba de DummyJSON.');
         }
     } catch {
         showFeedback('error', 'No pudimos consultar el servicio de prueba. Inténtalo de nuevo.');
